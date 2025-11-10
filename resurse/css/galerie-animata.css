@@ -1,0 +1,107 @@
+/*
+ * CSS generat automat pentru Galeria Animată
+ * Numărul de imagini:  * Generat la: 2025-09-05T20:21:01.728Z
+ */
+
+#galerie-animata {
+  position: relative;
+  width: 640px;
+  height: 380px;
+  margin: 40px auto;
+  box-sizing: border-box;
+  border: 18px solid #6B8E23;
+  border-radius: 30px;
+  background: #ffffff;
+  overflow: hidden;
+}
+@media (max-width: 1023px) {
+  #galerie-animata {
+    display: none !important;
+  }
+}
+#galerie-animata.paused .imagine-galerie.exit-animation,
+#galerie-animata.paused .imagine-galerie.enter-animation {
+  animation-play-state: paused !important;
+}
+
+#galerie-animata .cadru-imagini {
+  position: absolute;
+  inset: 18px;
+  background: transparent;
+}
+
+#galerie-animata .imagine-galerie {
+  position: absolute;
+  inset: 0;
+  display: block;
+  opacity: 0;
+  transform: none;
+  clip-path: none;
+  transition: opacity 200ms linear;
+  cursor: pointer;
+  z-index: 0;
+}
+#galerie-animata .imagine-galerie img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+#galerie-animata .imagine-galerie.active {
+  opacity: 1;
+  z-index: 2;
+}
+#galerie-animata .imagine-galerie.exit-animation {
+  animation: exit-clip-rotate 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  z-index: 3;
+}
+#galerie-animata .imagine-galerie.enter-animation {
+  animation: enter-fade 500ms ease-out forwards;
+  z-index: 1;
+}
+
+@keyframes exit-clip-rotate {
+  0% {
+    clip-path: circle(70% at 50% 50%);
+    opacity: 1;
+    transform: none;
+  }
+  40% {
+    clip-path: circle(55% at 50% 50%);
+    opacity: 0.9;
+    transform: none;
+  }
+  70% {
+    clip-path: circle(25% at 50% 50%);
+    opacity: 0.6;
+    transform: rotate(180deg) scale(0.95);
+  }
+  100% {
+    clip-path: circle(0% at 50% 50%);
+    opacity: 0;
+    transform: rotate(360deg) scale(0.9);
+  }
+}
+@keyframes enter-fade {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mushroom-spin {
+  0%, 100% { 
+    transform: rotate(0deg) scale(1); 
+    opacity: 1;
+  }
+  50% { 
+    transform: rotate(180deg) scale(1.2); 
+    opacity: 0.7;
+  }
+}

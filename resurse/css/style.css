@@ -1,0 +1,1256 @@
+/* Stiluri pentru magazinul de ciuperci */
+
+/* Variabile schemă cromatică - definite în interiorul body conform cerinței */
+body {
+    /* Culoare principală: Olive Drab */
+    --color-primary: #6B8E23;
+    --color-secondary: #556B2F;
+    --color-accent: #C08A2E;
+    --color-highlight: #D3E992;
+    --color-bg: #F9F6F0;
+
+    /* Variabile derivate */
+    --bg: var(--color-bg);
+    --text: #333333;
+    --card-bg: #ffffff;
+    --muted: #666666;
+    --border: #dddddd;
+    --footer-bg: #333333;
+    --link: var(--color-primary);
+
+    /* Neutrals and utility colors */
+    --white: #ffffff;
+    --black: #000000;
+    --neutral-100: #f9f9f9;
+    --neutral-200: #f5f5f5;
+    --neutral-300: #eaeaea;
+    --muted-dark: #555555;
+    --muted-darker: #444444;
+
+    /* Status / accents used in shop - defined here so CSS can reference variables only */
+    --status-in: #2e7d32;
+    --status-low: #ff8f00;
+    --status-out: #c62828;
+    --accent-cart: #ff5722;
+}
+
+/* Resetare și fonturi */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* Reset stiluri bold/italic */
+b, strong, i, em {
+    font-weight: inherit;
+    font-style: inherit;
+}
+
+/* Reset liste */
+ul, ol {
+    list-style: none;
+}
+
+/* Reset tabele */
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--bg);
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Header și navigare */
+header {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    color: white;
+    padding: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+header:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+header h1 {
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    animation: slideInLeft 1s ease-out;
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+nav {
+    margin-bottom: 1rem;
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+nav ul li {
+    position: relative;
+    margin-right: 1.5rem;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.5rem 0;
+    display: block;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+nav ul li a::before {
+    content: '';
+    position: absolute;
+    top: -10px; /* Începe deasupra butonului */
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #222, #fff, #222); /* Gradient 3 culori */
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    border-radius: 2px;
+}
+
+nav ul li a:hover::before {
+    opacity: 1;
+    transform: translateY(0); /* Cade la poziția finală */
+    top: calc(100% - 4px); /* Se aliniază cu marginea de jos */
+}
+
+nav ul li ul {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: scale(0) translateX(-50%);
+    transform-origin: 50% 0;
+    background-color: var(--color-secondary);
+    padding: 0.5rem;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    min-width: 200px;
+    flex-direction: column;
+    z-index: 200;
+    transition: transform 0.35s cubic-bezier(.4,1.6,.6,1);
+}
+
+nav ul li:hover > ul, nav ul li:focus-within > ul {
+    transform: scale(1) translateX(-50%);
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+nav ul li ul li {
+    margin: 0.5rem 0;
+}
+
+nav ul li ul li a {
+    color: #222;
+    background: transparent;
+    padding: 0.8rem 1.5rem;
+    border-radius: 0;
+    transition: background 0.3s ease;
+}
+
+nav ul li ul li a::before {
+    display: none;
+}
+
+nav ul li ul li a:hover,
+nav ul li ul li a:focus {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #000;
+}
+
+/* Main content */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+section, article, aside {
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+section:hover, article:hover, aside:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+h2, h3 {
+    margin-bottom: 1.5rem;
+    color: var(--color-secondary);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0.5rem;
+}
+
+p, ul, ol {
+    margin-bottom: 1.2rem;
+}
+
+/* Figure și imagini */
+figure {
+    margin: 2rem 0;
+    text-align: center;
+}
+
+figure img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+}
+
+figure img:hover {
+    transform: scale(1.02);
+}
+
+figcaption {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-style: italic;
+}
+
+/* Liste */
+ol, ul {
+    padding-left: 1.5rem;
+}
+
+ol li, ul li {
+    margin-bottom: 0.5rem;
+}
+
+/* Blockquote */
+blockquote {
+    border-left: 4px solid var(--color-primary);
+    padding: 1rem;
+    background-color: var(--neutral-100);
+    margin: 1.5rem 0;
+    font-style: italic;
+}
+
+blockquote footer {
+    text-align: right;
+    margin-top: 0.5rem;
+}
+
+/* Accentuari text */
+b, strong, em {
+    color: var(--color-secondary);
+}
+
+/* Details și summary */
+details {
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+summary {
+    padding: 1rem;
+    background-color: var(--neutral-200);
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+summary:hover {
+    background-color: var(--neutral-300);
+}
+
+details[open] summary {
+    background-color: var(--color-highlight);
+    border-bottom: 1px solid var(--border);
+}
+
+details > *:not(summary) {
+    padding: 1rem;
+    animation: fadeDown 0.3s ease;
+}
+
+@keyframes fadeDown {
+    from { 
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Video section */
+#video-sectiune ul {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: 1.5rem;
+}
+
+#video-sectiune li a {
+    display: block;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+#video-sectiune li a:hover {
+    background-color: var(--color-secondary);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+iframe {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 100%;
+}
+
+/* Footer */
+footer {
+    background-color: var(--footer-bg);
+    color: var(--white);
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+footer h3 {
+    color: var(--white);
+    border-bottom-color: var(--muted-dark);
+}
+
+address {
+    margin-bottom: 2rem;
+    line-height: 1.8;
+}
+
+address a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+address a:hover {
+    color: var(--color-highlight);
+    text-decoration: underline;
+}
+
+.copyright {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--muted-darker);
+    text-align: center;
+}
+
+#back-to-top {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: var(--white);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    margin-top: 1rem;
+    transition: background-color 0.3s ease;
+    /* float: right; removed to avoid conflict with display: inline-block */
+}
+
+#back-to-top:hover {
+    background-color: var(--color-highlight);
+}
+
+/* Math formule */
+math {
+    display: block;
+    margin: 2rem auto;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+/* Image map */
+.harta-ciuperci {
+    position: relative;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.harta-ciuperci img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 8px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    header {
+        padding: 0.5rem;
+        position: relative;
+    }
+    
+    /* Hamburger menu button */
+    .hamburger {
+        display: block;
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 30px;
+        height: 30px;
+        cursor: pointer;
+        z-index: 1001;
+        background: none;
+        border: none;
+    }
+    
+    .hamburger span {
+        display: block;
+        width: 25px;
+        height: 3px;
+        background: white;
+        margin: 5px 0;
+        transition: 0.3s;
+        transform-origin: center;
+    }
+    
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+    }
+    
+    nav ul {
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--color-secondary);
+        /* Clip-path circular din colțul stânga-sus */
+        clip-path: circle(0% at top left);
+        transition: clip-path 0.5s ease;
+        z-index: 1000;
+        padding: 1rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    
+    nav.open ul {
+        clip-path: circle(150% at top left);
+    }
+    
+    nav ul li {
+        margin: 0.5rem 0;
+        width: 100%;
+    }
+    
+    nav ul li a {
+        padding: 1rem;
+        display: block;
+        border-radius: 4px;
+        transition: background-color 0.3s ease;
+    }
+    
+    nav ul li a:hover {
+        background-color: var(--color-primary);
+    }
+    
+    /* Submeniuri pe mobile */
+    nav ul li ul {
+        position: static;
+        box-shadow: none;
+        background-color: rgba(255,255,255,0.1);
+        padding-left: 1rem;
+        margin-top: 0.5rem;
+        border-radius: 4px;
+        /* Păstrează clip-path pentru submeniuri */
+        clip-path: circle(0% at top left);
+        transition: clip-path 0.3s ease;
+    }
+    
+    nav ul li.submenu-open ul {
+        clip-path: circle(100% at top left);
+    }
+    
+    /* Elimină bara cu gradient pe mobile */
+    nav ul li a::before {
+        display: none;
+    }
+}
+
+/* --- Homepage grid layout for assignment (zones 1..8) --- */
+.layout-grid {
+    display: grid;
+    gap: 12px;
+    margin: 2rem auto;
+    max-width: 1100px;
+    /* 3-column layout: left, middle, right */
+    grid-template-columns: 320px 1fr 360px;
+    /* base row height; allow rows to grow with content to avoid overlap */
+    grid-auto-rows: minmax(120px, auto);
+    grid-template-areas:
+        "zone1 zone1 zone1"
+        "zone2 zone2 zone8"
+        "zone3 zone6 zone8"
+        "zone5 zone6 zone8"
+        "zone4 zone4 zone7";
+}
+
+.layout-grid .grid-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    /* allow content to expand and avoid unexpected clipping/overlap */
+    min-height: 0;
+    overflow: visible;
+    word-break: break-word;
+}
+
+.layout-grid .zone1 { grid-area: zone1; }
+.layout-grid .zone2 { grid-area: zone2; }
+.layout-grid .zone3 { grid-area: zone3; }
+.layout-grid .zone4 { grid-area: zone4; }
+.layout-grid .zone5 { grid-area: zone5; }
+.layout-grid .zone6 { grid-area: zone6; }
+.layout-grid .zone7 { grid-area: zone7; }
+.layout-grid .zone8 { grid-area: zone8; }
+
+/* Featured products */
+.featured { display: flex; gap: 12px; align-items: flex-start; }
+.featured-item { flex: 1; background: transparent; border: none; padding: 0; }
+.featured-item img { width: 100%; height: 140px; object-fit: cover; border-radius: 8px; }
+
+/* Calendar placeholder */
+.calendar-placeholder { background: linear-gradient(90deg, var(--neutral-100), var(--neutral-200)); padding: 12px; border-radius: 8px; }
+.calendar-placeholder .month { font-weight: bold; margin-bottom: 6px; }
+
+.announcements { margin: 0; padding-left: 18px; }
+
+.user-list-placeholder { height: 64px; background: var(--neutral-100); border-radius: 6px; display:flex; align-items:center; justify-content:center; color: var(--muted); }
+
+.stats { display: flex; gap: 10px; }
+.stats dt { font-weight: 700; }
+.stats dd { margin: 0 0 8px 0; }
+
+/* Shop-grid tweaks */
+.shop-grid .product-card { background: var(--card-bg); }
+
+@media (max-width: 1000px) {
+    .layout-grid { grid-template-columns: 1fr 1fr; grid-template-areas:
+        "zone1 zone2"
+        "zone3 zone4"
+        "zone5 zone6"
+        "zone7 zone8"; }
+    .layout-grid .zone2 { min-height: 280px; }
+    .layout-grid .zone8 { min-height: 360px; }
+}
+
+@media (max-width: 600px) {
+    .layout-grid { grid-template-columns: 1fr; grid-template-areas:
+        "zone1"
+        "zone2"
+        "zone3"
+        "zone4"
+        "zone5"
+        "zone6"
+        "zone7"
+        "zone8"; }
+    .layout-grid .zone8 { min-height: 240px; }
+}
+/* Make zone1 and zone8 taller to match the wireframe poster + tall right column */
+.layout-grid .zone1 { min-height: 320px; display: flex; align-items: center; justify-content: center; }
+.layout-grid .zone8 { min-height: 420px; }
+
+/* Visual helpers for placeholders (can be removed later) */
+.layout-grid .grid-item {
+    color: var(--text);
+}
+
+/* Breakpoints: medium screens -> reduce columns */
+@media (max-width: 1000px) {
+    .layout-grid {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-areas:
+            "zone1 zone1 zone1 zone1"
+            "zone1 zone1 zone1 zone1"
+            "zone2 zone2 zone8 zone8"
+            "zone3 zone6 zone8 zone8"
+            "zone5 zone6 zone8 zone8"
+            "zone5 zone4 zone4 zone7";
+    }
+}
+
+/* Small screens: single column stacked */
+@media (max-width: 600px) {
+    .layout-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "zone1"
+            "zone2"
+            "zone3"
+            "zone6"
+            "zone8"
+            "zone5"
+            "zone4"
+            "zone7";
+    }
+}
+    
+    nav ul li:hover > ul {
+        display: block;
+    }
+    
+    main {
+        padding: 1rem;
+    }
+    
+    section, article, aside {
+        padding: 1rem;
+    }
+    
+    #video-sectiune iframe {
+        height: 240px;
+    }
+
+/* Animații pentru elemente când devin vizibile */
+@media (prefers-reduced-motion: no-preference) {
+    .fade-in {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Efecte hover pentru linkuri */
+a {
+    color: var(--link);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-highlight);
+}
+
+/* Butoane reutilizabile */
+.btn-primary {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.08s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-secondary);
+}
+
+.btn-cta {
+    background-color: var(--color-accent);
+    color: white;
+}
+
+/* Stiluri pentru etichetele abbr */
+abbr {
+    text-decoration: underline dotted;
+    cursor: help;
+}
+
+/* Stilizare tabel - Identificator: stilizare-tabel */
+.table-container {
+    overflow-x: auto;
+    margin: 2rem 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+}
+#tabel-produse-vandute {
+    width: 100%;
+    border-collapse: collapse;
+    border: 6px double var(--color-primary);
+    background: var(--card-bg);
+    min-width: 700px;
+}
+#tabel-produse-vandute caption {
+    caption-side: bottom;
+    padding: 1rem;
+    font-style: italic;
+    color: var(--muted);
+    background: var(--neutral-100);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+}
+#tabel-produse-vandute th, #tabel-produse-vandute td {
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    text-align: left;
+    transition: all 0.75s cubic-bezier(.4,1.6,.6,1);
+}
+#tabel-produse-vandute thead th {
+    background: var(--color-primary);
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+}
+#tabel-produse-vandute tfoot th {
+    background: var(--color-secondary);
+    color: #fff;
+    font-weight: 700;
+}
+#tabel-produse-vandute td:nth-child(odd) {
+    color: #ff6600; /* portocaliu intens */
+    background: transparent;
+}
+#tabel-produse-vandute td:nth-child(even) {
+    color: #7c2ae8; /* mov intens */
+    background: transparent;
+}
+#tabel-produse-vandute tbody tr {
+    transition: all 0.75s cubic-bezier(.4,1.6,.6,1);
+}
+#tabel-produse-vandute tbody tr:hover {
+    background: var(--color-highlight);
+    transform: scale(1.01);
+}
+#tabel-produse-vandute tbody tr:hover td {
+    color: var(--color-secondary);
+    border-width: 5px;
+    border-color: var(--color-accent);
+    font-weight: 600;
+}
+@media (max-width: 900px) {
+    .table-container { overflow-x: auto; }
+    #tabel-produse-vandute { min-width: 700px; }
+}
+
+/* Link to top button - identificator: link-top */
+#link-top {
+  position: fixed;
+  right: 2.5rem;
+  bottom: 2.5rem;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary, #6b8e23) !important;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px 0 rgba(0,0,0,0.18) !important;
+  opacity: 0.6;
+  z-index: 1000;
+  transition: background 0.4s cubic-bezier(.4,1.6,.6,1), opacity 0.4s cubic-bezier(.4,1.6,.6,1);
+  text-decoration: none;
+  border: 3px solid var(--color-secondary, #bada55);
+  cursor: pointer;
+  overflow: visible;
+}
+#link-top:hover, #link-top:focus {
+  background: var(--color-secondary, #bada55) !important;
+  opacity: 1;
+  box-shadow: 0 6px 24px 0 rgba(0,0,0,0.28) !important;
+}
+#link-top .triangle {
+  font-size: 2.4rem;
+  color: var(--color-accent, #fff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  line-height: 1;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  position: relative;
+}
+#link-top .tooltip {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  left: 50%;
+  bottom: 110%;
+  transform: translateX(-50%);
+  background: var(--color-primary, #6b8e23);
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 1rem;
+  white-space: pre-line;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  transition: opacity 0.3s;
+  pointer-events: none;
+  min-width: 180px;
+  text-align: center;
+  line-height: 1.3;
+}
+#link-top:hover .tooltip, #link-top:focus .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Stiluri pentru printare */
+@media print {
+    /* Asigură redarea culorilor la print */
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* Ascunde media și link-uri/elemente interactive inutile la print */
+  img, video, iframe, figure, figcaption, .video-frame, #link-top, #back-to-top {
+    display: none !important;
+  }
+
+  /* Grid devine block ca să evite celule secționate între pagini */
+  .layout-grid, .grid-item {
+    display: block !important;
+    width: 100% !important;
+  }
+
+    /* Linkurile ca text simplu (fără culoare/subliniere) – forțăm vizibilitatea */
+    a, a:visited, a:active, header a, nav a, main a, footer a, address a {
+        color: #000 !important;
+        text-decoration: none !important;
+        cursor: default !important;
+        display: inline !important;
+        visibility: visible !important;
+    }
+
+    /* Simplifică header-ul la print ca să nu ascundă textul/links */
+    header {
+        background: transparent !important;
+        color: #000 !important;
+        box-shadow: none !important;
+    }
+    header h1 { color: #000 !important; text-shadow: none !important; }
+    header nav, header nav ul, header nav li { background: transparent !important; box-shadow: none !important; }
+
+  /* Banner-ul de proiect în colțul dreapta-sus al primei pagini (în practică poate apărea pe fiecare pagină în funcție de browser) */
+  .banner-proiect {
+    display: block !important;
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    width: 50% !important; /* jumătate din lățimea conținutului */
+    border: 4px double #000 !important;
+    background: #fff !important;
+    color: #000 !important;
+    font-weight: bold !important;
+    padding: 1em 2em !important;
+    z-index: 9999 !important;
+    text-align: right !important;
+    font-size: 1.2em !important;
+    box-sizing: border-box !important;
+  }
+
+    /* H1 pe prima pagină (centrare, fără break înainte ca să nu creeze pagini goale) */
+    h1 {
+        text-align: center !important;
+        margin-top: 2em;
+        break-before: auto;
+        page-break-before: auto;
+    }
+    /* Dacă există mai multe H1 ulterior, se pot rupe paginile înaintea lor */
+    h1:not(:first-of-type) {
+        break-before: page;
+        page-break-before: always;
+    }
+
+  /* Meniu vertical, liste și subliste */
+    /* Suport atât pentru nav cu clasă explicită cât și pentru nav din header */
+    nav.variante-meniu, header nav { display: block !important; }
+    nav.variante-meniu ul, header nav ul { display: block !important; padding: 0 !important; margin: 0 auto !important; list-style: disc inside !important; }
+    nav.variante-meniu ul li, header nav ul li { display: list-item !important; margin: 0.5em 0 !important; }
+    nav.variante-meniu ul li a, header nav ul li a { display: inline !important; padding: 0 !important; }
+    nav.variante-meniu ul li ul, header nav ul li ul { margin-left: 2em !important; }
+
+        /* Page breaks conform cerinței: după meniu */
+        nav.variante-meniu, header nav { page-break-after: always; break-after: page; }
+  footer { page-break-before: always; }
+
+  /* Watermark pe fiecare pagină: nume pe un rând, prenume pe alt rând, centrat; culoare neagră cu opacitate 0.3 pe culoare, nu pe element */
+  body::before {
+    content: "Filotie\A Virgil Ionut"; /* fallback; poate fi suprascris mai jos când există atribute */
+    white-space: pre;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    height: 10%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: rgba(0, 0, 0, 0.3); /* opacitate pe culoare */
+    z-index: 9998; /* sub banner (9999), deasupra conținutului */
+    pointer-events: none;
+  }
+  /* Dacă sunt setate atribute pe body, folosește-le pentru conținut */
+  body[data-nume][data-prenume]::before {
+    content: attr(data-nume) "\A" attr(data-prenume);
+  }
+
+  /* Margini diferențiate pentru pagini stânga/dreapta (Paged Media) */
+  @page :left { margin-left: 2cm; margin-right: 1cm; }
+  @page :right { margin-left: 1cm; margin-right: 2cm; }
+}
+
+/* Efect CSS duotone - Etapa 5 cerinta 6 individuala */
+.duotone-effect {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  background-image: url('/resurse/imagini/ciuperci champignion.jpg');
+  background-size: cover;
+  background-position: center;
+  display: inline-block;
+  overflow: hidden;
+  border-radius: 8px;
+  transition: all 0.5s ease;
+}
+
+.duotone-effect::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-primary); /* #6B8E23 - verde olive */
+  mix-blend-mode: multiply;
+  transition: opacity 0.5s ease;
+}
+
+.duotone-effect::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-accent); /* #C08A2E - galben auriu */
+  mix-blend-mode: screen;
+  transition: opacity 0.5s ease;
+}
+
+.duotone-effect:hover::before,
+.duotone-effect:hover::after {
+  opacity: 0;
+}
+
+.duotone-effect:hover {
+  filter: grayscale(100%);
+}
+
+/* Galeria de imagini - Etapa 5, Cerința 8 */
+.galerie {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.galerie h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: var(--color-primary);
+}
+
+.galerie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.galerie-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.galerie-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.galerie-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.galerie-item:hover img {
+  transform: rotate(1deg) scale(1.1);
+}
+
+.galerie-item .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, 
+    rgba(107, 142, 35, 0.8), 
+    rgba(192, 138, 46, 0.6));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  padding: 10px;
+}
+
+.galerie-item:hover .overlay {
+  opacity: 1;
+}
+
+/* Grid responsiv pentru diferite ecrane */
+/* Ecran mare (desktop) - 3 coloane fixe (Nx3) */
+@media (min-width: 1024px) {
+  .galerie-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  
+  .galerie-item img {
+    height: 220px;
+  }
+}
+
+/* Ecran mediu (tablet) - layout complex cu grid-template-areas */
+@media (min-width: 701px) and (max-width: 1023px) {
+  .galerie-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(12, 80px);
+    grid-template-areas: 
+      "img1 img1 img2 img2"
+      "img1 img1 img2 img2"
+      ". img3 img3 ."
+      ". img3 img3 ."
+      "img4 img4 img5 img5"
+      "img4 img4 img5 img5"
+      ". img6 img6 ."
+      ". img6 img6 ."
+      "img7 img7 img8 img8"
+      "img7 img7 img8 img8"
+      ". img9 img9 ."
+      ". img9 img9 .";
+    gap: 15px;
+  }
+  
+  .galerie-item:nth-child(1) { grid-area: img1; }
+  .galerie-item:nth-child(2) { grid-area: img2; }
+  .galerie-item:nth-child(3) { grid-area: img3; }
+  .galerie-item:nth-child(4) { grid-area: img4; }
+  .galerie-item:nth-child(5) { grid-area: img5; }
+  .galerie-item:nth-child(6) { grid-area: img6; }
+  .galerie-item:nth-child(7) { grid-area: img7; }
+  .galerie-item:nth-child(8) { grid-area: img8; }
+  .galerie-item:nth-child(9) { grid-area: img9; }
+  
+  .galerie-item img {
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+
+
+/* Ecran foarte mic (mobil mic) - 1 coloană */
+@media (max-width: 700px) {
+  .galerie-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  .galerie-item img {
+    height: 200px;
+  }
+}
+
+/* Efect CSS reflexie text - Etapa 5 cerinta 5 individuala*/
+.text-cu-reflexie {
+  position: relative;
+  display: inline-block;
+  color: var(--color-primary);
+  font-weight: bold;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.text-cu-reflexie::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 100%;
+  top: 0;
+  color: rgba(107, 142, 35, 0.3); /* var(--color-primary) cu transparență */
+  transform: scaleX(-1);
+  margin-left: 10px;
+  transition: color 0.3s ease;
+  pointer-events: none;
+  font-weight: inherit;
+  font-size: inherit;
+}
+
+.text-cu-reflexie:hover {
+  color: var(--color-accent);
+}
+
+.text-cu-reflexie:hover::after {
+  color: rgba(192, 138, 46, 0.3); /* var(--color-accent) cu transparență */
+}
+
+/* Efect CSS stilizare HR - Etapa 5 */
+hr.stilizat {
+  border: none;
+  height: 40px;
+  margin: 30px 0;
+  background-image: 
+    radial-gradient(circle at 20% 30%, var(--color-primary) 15%, transparent 35%),
+    radial-gradient(circle at 70% 60%, var(--color-accent) 12%, transparent 32%),
+    radial-gradient(circle at 45% 20%, var(--color-secondary) 18%, transparent 38%),
+    radial-gradient(circle at 85% 45%, var(--color-highlight) 10%, transparent 30%),
+    radial-gradient(circle at 10% 70%, rgba(107, 142, 35, 0.7) 8%, transparent 28%);
+  
+  background-size: 100% 100%;
+  
+  /* Mask pentru gradient spre transparență la margini */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 15%, black 85%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, black 15%, black 85%, transparent 100%);
+  
+  /* Efect de rotunjire ușoară */
+  border-radius: 20px;
+}
+
+/* Link-top - buton pentru întoarcerea în sus */
+#link-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--white);
+  font-size: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  opacity: 0.7;
+  transition: all 0.4s ease;
+  z-index: 1000;
+}
+
+#link-top:hover {
+  opacity: 1;
+  background-color: var(--color-secondary);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Link-top - buton pentru întoarcerea în sus */
+#link-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--white);
+  font-size: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  opacity: 0.7;
+  transition: all 0.4s ease;
+  z-index: 1000;
+}
+
+#link-top:hover {
+  opacity: 1;
+  background-color: var(--color-secondary);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}

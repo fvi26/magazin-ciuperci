@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <%- include('../fragmente/head') %>
+</head>
+<body>
+  <%- include('../fragmente/header') %>
+  <main>
+    <!-- Responsive grid layout (zones 1..8) matching assignment wireframe -->
+    <section id="layout-grid" class="layout-grid">
+      <!-- Zone 1: Banner / prezentare -->
+      <div class="grid-item zone1" id="zone-1">
+        <header class="hero">
+          <h1><span class="text-cu-reflexie" data-text="FungiShop">FungiShop</span> - Magazinul tău de ciuperci</h1>
+          <p>Bun venit la <strong>FungiShop</strong> — magazinul online de ciuperci proaspete și produse conexe. Calitate, prospețime și atenție la detalii.</p>
+        </header>
+      </div>
+      <!-- Zone 2: Featured products / highlights -->
+      <div class="grid-item zone2" id="zone-2">
+        <h2>Produse recomandate</h2>
+        <div class="featured">
+          <article class="featured-item">
+            <img src="/resurse/imagini/ciuperci champignion.jpg" alt="Champignon" />
+            <h3>Champignon (Agaricus bisporus)</h3>
+            <p>Cea mai populară ciupercă cultivată, perfectă pentru orice preparat.</p>
+          </article>
+          <article class="featured-item">
+            <img src="/resurse/imagini/ciuperci shiitake.jpg" alt="Shiitake" />
+            <h3>Shiitake (Lentinula edodes)</h3>
+            <p>Gust bogat și proprietăți sănătoase — ideal pentru preparate asiatice.</p>
+          </article>
+        </div>
+      </div>
+      <!-- Zone 3: Calendar / evenimente -->
+      <div class="grid-item zone3" id="zone-3">
+        <h2>Calendar</h2>
+        <div class="calendar-placeholder" aria-hidden="true">
+          <div class="month">Septembrie 2025</div>
+          <div class="days">Evenimente și ateliere viitoare vor apărea aici.</div>
+        </div>
+      </div>
+      <!-- Zone 4: Anunțuri -->
+      <div class="grid-item zone4" id="zone-4">
+        <h2>Anunțuri</h2>
+        <ul class="announcements">
+          <li>Lansare oferte sezonale — reduceri până la 20% la sortimente selectate.</li>
+          <li>Workshop: cultivarea ciupercilor acasă — 12 Octombrie.</li>
+        </ul>
+      </div>
+      <!-- Zone 5: Lista utilizatori / placeholder -->
+      <div class="grid-item zone5" id="zone-5">
+        <h2>Comunitate</h2>
+        <p>Utilizatori activi: <strong>1,254</strong></p>
+        <div class="user-list-placeholder">Galerie mică: avataruri utilizatori (placeholder)</div>
+      </div>
+      <!-- Zone 6: Statistici -->
+      <div class="grid-item zone6" id="zone-6">
+        <h2>Statistici</h2>
+        <dl class="stats">
+          <div>
+            <dt>Produse</dt>
+            <dd>128</dd>
+          </div>
+          <div>
+            <dt>Comenzi azi</dt>
+            <dd>23</dd>
+          </div>
+          <div>
+            <dt>Livrări</dt>
+            <dd>1,012</dd>
+          </div>
+        </dl>
+      </div>
+      <!-- Zone 7: Informații site -->
+      <div class="grid-item zone7" id="zone-7">
+        <h2>Informații</h2>
+        <p>Contact: contact@fungishop.local • Telefon: 0123-456-789</p>
+        <p>Adresa: Str. Exemplu 10, București</p>
+      </div>
+      <!-- Zone 8: Magazin (produse) -->
+      <div class="grid-item zone8" id="zone-8">
+        <h2>Magazin Online</h2>
+        <p>Alegeți din selecția noastră de ciuperci proaspete:</p>
+        <div id="cart-container" class="cart-container" aria-live="polite" style="margin-bottom:12px;"></div>
+        <div class="shop-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 10px;">
+          <!-- Produs 1: Champignon -->
+          <div class="product-card" data-id="champignon" style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.06); transition: transform 0.3s, box-shadow 0.3s;">
+            <div class="product-image" style="height: 160px; overflow: hidden;">
+              <img src="/resurse/imagini/ciuperci champignion.jpg" alt="Ciuperci Champignon" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div style="padding: 12px;">
+              <h3 class="product-name">Champignon proaspeți</h3>
+              <p class="product-description">Cele mai populare ciuperci cultivate, versatile și perfecte pentru orice fel de mâncare.</p>
+              <p class="product-price"><strong>25 lei/kg</strong></p>
+              <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <input type="number" min="0.1" step="0.1" value="0.5" style="width: 60px; padding: 8px; border: 1px solid var(--border); border-radius: 4px;">
+                <span style="line-height: 35px;">kg</span>
+                <button class="add-to-cart btn-primary" style="margin-left: auto;">Adaugă în coș</button>
+              </div>
+            </div>
+          </div>
+          <!-- Produs 2: Shiitake -->
+          <div class="product-card" data-id="shiitake" style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.06); transition: transform 0.3s, box-shadow 0.3s;">
+            <div class="product-image" style="height: 160px; overflow: hidden;">
+              <img src="/resurse/imagini/ciuperci shiitake.jpg" alt="Ciuperci Shiitake" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div style="padding: 12px;">
+              <h3 class="product-name">Shiitake proaspeți</h3>
+              <p class="product-description">Ciuperci asiatice cu gust bogat și proprietăți medicinale, ideale pentru preparate asiatice.</p>
+              <p class="product-price"><strong>45 lei/kg</strong></p>
+              <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <input type="number" min="0.1" step="0.1" value="0.5" style="width: 60px; padding: 8px; border: 1px solid var(--border); border-radius: 4px;">
+                <span style="line-height: 35px;">kg</span>
+                <button class="add-to-cart btn-primary" style="margin-left: auto;">Adaugă în coș</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HR stilizat cu gradient - Etapa 5 -->
+    <hr class="stilizat">
+
+    <section id="beneficii">
+      <h2>Beneficiile consumului de ciuperci</h2>
+      <div style="display: flex; gap: 20px; margin-bottom: 20px;">
+        <div style="flex: 2;">
+          <blockquote cite="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4320875/">
+            <p>„Ciupercile sunt una dintre cele mai valoroase surse de nutrienți și compuși bioactivi cu efecte remarcabile asupra sănătății umane."</p>
+            <footer>— <cite>International Journal of Medicinal Mushrooms</cite>, 2023</footer>
+          </blockquote>
+          <p>Cercetările recente arată că <b>ciupercile medicinale</b> și chiar cele <b>comune comestibile</b> conțin compuși bioactivi cu efecte benefice asupra sănătății. <b>Varietățile de ciuperci</b> cultivate și sălbatice sunt bogate în proteine, fibre, vitamine și minerale esențiale.</p>
+        </div>
+        <div style="flex: 1;">
+          <div class="duotone-effect" title="Ciuperci champignon cu efect duotone - hover pentru grayscale"></div>
+          <p style="margin-top: 10px; font-size: 0.9em; color: var(--muted);">Efect duotone aplicat pe imagine - hover pentru grayscale</p>
+        </div>
+      </div>
+      <p>Multe ciuperci conțin cantități semnificative de <abbr title="Beta-D-glucani">β-glucani</abbr>, polizaharide complexe cu proprietăți imunomodulatoare dovedite științific.</p>
+      <p><dfn>Micoterapia</dfn> reprezintă utilizarea ciupercilor și a extractelor din ciuperci în scopuri terapeutice, pentru prevenirea și tratarea diverselor afecțiuni.</p>
+    </section>
+
+    <aside>
+      <h2>Știați că?</h2>
+      <p>Ciupercile nu sunt plante! Ele aparțin propriului lor regn - Fungi - și sunt <em>mai înrudite genetic cu animalele decât cu plantele</em>. Acest lucru explică de ce conțin nutrienți care nu se găsesc de obicei în alimente de origine vegetală.</p>
+      <p>În trecut, se credea că ciupercile au <s>valoare nutritivă scăzută</s> <ins>un profil nutrițional extrem de valoros</ins>, aspect confirmat de numeroase studii recente.</p>
+      <p>Hipocrate, părintele medicinei, spunea: <q>Lasă alimentele să fie medicamentul tău și medicamentul să fie alimentul tău</q> - un principiu perfect ilustrat de proprietățile ciupercilor medicinale.</p>
+    </aside>
+
+    <section id="oferte">
+      <h2>Oferte speciale</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 20px;">
+        <img src="/resurse/imagini/ciuperci bureti iuti.jpg" alt="Kit cultivare ciuperci" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+        <img src="/resurse/imagini/ciuperci galbiori.jpg" alt="Ciuperci gourmet" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+        <img src="/resurse/imagini/ciuperci manatarcijpg.jpg" alt="Trufe" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+      </div>
+      <details>
+        <summary>Kit de cultivare ciuperci Pleurotus - 15% REDUCERE</summary>
+        <p>Cultivă-ți propriile ciuperci Pleurotus (Ciuperci Scoica) acasă! Kitul nostru complet conține tot ce ai nevoie pentru a recolta ciuperci proaspete în aproximativ 14 zile.</p>
+        <p><b>Preț special: 42.50 lei</b> (Preț normal: 50.00 lei)</p>
+        <p>Află mai multe despre tehnica de cultivare pe <a href="https://www.mycologia.ro/cultivare-ciuperci" target="_blank" rel="noopener noreferrer">portalul Mycologia</a>.</p>
+      </details>
+      <details>
+        <summary>Pachet degustare ciuperci gourmet - TRANSPORT GRATUIT</summary>
+        <p>Pachetul conține 6 tipuri diferite de ciuperci premium: Shiitake, Pleurotus, Champignon portobello, Enoki, Piopinni și Shimeji.</p>
+        <p><b>Preț pachet: 75.00 lei</b> cu transport gratuit la comenzi peste 150 lei</p>
+      </details>
+      <details>
+        <summary>Trufe de vară - Disponibile doar în sezon!</summary>
+        <p>Trufe de vară (Tuber aestivum) culese din pădurile Carpaților. Disponibile în cantitate limitată, doar în sezon.</p>
+        <p><b>Preț: 250 lei/100g</b></p>
+      </details>
+    </section>
+
+    <!-- HR stilizat cu gradient - Etapa 5 -->
+    <hr class="stilizat">
+
+    <section id="video-sectiune">
+      <h2>Videoclipuri informative</h2>
+      <p>Selectați un videoclip pentru vizionare:</p>
+      <ul>
+        <li><a href="https://www.youtube.com/embed/ibkXqKe4ebE" target="video-frame">Ghid complet despre ciuperci comestibile vs otrăvitoare</a></li>
+        <li><a href="https://www.youtube.com/embed/BNHbMpsiG6I" target="video-frame">Cum să cultivați ciuperci Shiitake acasă</a></li>
+        <li><a href="https://www.youtube.com/embed/oMpFUfft7t8" target="video-frame">Beneficiile ciupercilor medicinale pentru sănătate</a></li>
+      </ul>
+      <iframe name="video-frame" width="560" height="315" src="https://www.youtube.com/embed/ibkXqKe4ebE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </section>
+
+    <section id="resurse">
+      <h2>Resurse utile</h2>
+      <p>Vizualizați <a href="/resurse/ghid-ciuperci.html" target="_blank">Ghidul complet al ciupercilor comestibile din România</a> sau descărcați-l ca PDF când va fi disponibil.</p>
+      <h3>Catalogul nostru de produse</h3>
+      <iframe src="/resurse/catalog-ciuperci.html" width="100%" height="500px" style="border:1px solid var(--border); border-radius:8px;"></iframe>
+    </section>
+
+    <section id="ghid-pdf">
+      <h2>Ghidul culegătorului de ciuperci</h2>
+      <div style="display: flex; gap: 30px; align-items: center; margin-bottom: 20px;">
+        <div style="flex: 1;">
+          <p>Descoperă secretele culegerii de ciuperci sălbatice în siguranță cu ajutorul ghidului nostru complet. Acest document valoros conține informații detaliate despre:</p>
+          <ul style="margin-top: 15px; margin-bottom: 15px;">
+            <li>Identificarea ciupercilor comestibile și otrăvitoare</li>
+            <li>Locuri ideale pentru cules ciuperci</li>
+            <li>Sezoane și perioade optime de cules</li>
+            <li>Tehnici de recoltare care păstrează ecosistemul</li>
+            <li>Metode de conservare și preparare</li>
+          </ul>
+          <p>Ghidul este disponibil gratuit, descarcă-l acum și devino un expert în culegerea ciupercilor!</p>
+          <a href="/resurse/pdf/pdfcoffeecom_ghidul-culegatorului-de-ciuperci-7-p_240120_012713.pdf" download class="btn-primary" style="display: inline-block; padding: 12px 24px; margin-top: 15px; font-weight: bold;">Descarcă Ghidul PDF</a>
+        </div>
+        <div style="flex: 1;">
+          <iframe src="/resurse/pdf/pdfcoffeecom_ghidul-culegatorului-de-ciuperci-7-p_240120_012713.pdf" width="100%" height="400px" style="border:1px solid var(--border); border-radius:8px;"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="stiinta">
+      <h2>Știință și ciuperci</h2>
+      <p>Formula chimică a ergosterolului, precursor al vitaminei D2 abundent în ciuperci:</p>
+      <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+        <mrow>
+          <msub><mi>C</mi><mn>28</mn></msub>
+          <msub><mi>H</mi><mn>44</mn></msub>
+          <mi>O</mi>
+        </mrow>
+      </math>
+      <p>Când ciupercile sunt expuse la lumina ultravioletă, ergosterolul se transformă în vitamina D2 (calciferol).</p>
+    </section>
+
+    <section id="tipuri-ciuperci">
+      <h2>Tipuri principale de ciuperci</h2>
+      <div class="harta-ciuperci">
+  <img src="/resurse/imagini/ciuperci champignion.jpg" usemap="#ciuperci-map" alt="Tipuri principale de ciuperci">
+        <map name="ciuperci-map">
+          <area shape="circle" coords="100,100,50" href="#champignon" alt="Champignon">
+          <area shape="circle" coords="250,100,50" href="#shiitake" alt="Shiitake">
+          <area shape="circle" coords="400,100,50" href="#pleurotus" alt="Pleurotus">
+          <area shape="circle" coords="175,200,50" href="#hribi" alt="Hribi">
+          <area shape="circle" coords="325,200,50" href="#galbiori" alt="Gălbiori">
+        </map>
+      </div>
+    </section>
+
+    <section id="tabel-vanzari">
+      <h2>Statistici: Cele mai vândute produse</h2>
+      <div class="table-container">
+        <table id="tabel-produse-vandute">
+          <caption>Top vânzări produse FungiShop - August 2025</caption>
+          <thead>
+            <tr>
+              <th>Produs</th>
+              <th>Cantitate (kg)</th>
+              <th>Preț (lei/kg)</th>
+              <th>Venit total (lei)</th>
+              <th>Rating</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Champignon</td>
+              <td>1250</td>
+              <td>25</td>
+              <td>31.250</td>
+              <td>4.8/5</td>
+            </tr>
+            <tr>
+              <td>Shiitake</td>
+              <td>380</td>
+              <td>45</td>
+              <td>17.100</td>
+              <td>4.9/5</td>
+            </tr>
+            <tr>
+              <td>Pleurotus</td>
+              <td>720</td>
+              <td>35</td>
+              <td>25.200</td>
+              <td>4.7/5</td>
+            </tr>
+            <tr>
+              <td>Mix Gourmet</td>
+              <td>55</td>
+              <td>55</td>
+              <td>22.000</td>
+              <td>4.9/5</td>
+            </tr>
+            <tr>
+              <td>Hribi Uscați</td>
+              <td>95</td>
+              <td>120</td>
+              <td>11.400</td>
+              <td rowspan="2">4.6/5</td>
+            </tr>
+            <tr>
+              <td>Gălbiori</td>
+              <td>180</td>
+              <td>80</td>
+              <td>14.400</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th>Total</th>
+              <th>2.680</th>
+              <th>-</th>
+              <th>121.350</th>
+              <th>Medie: 4.8/5</th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+    <!-- FINAL TABEL -->
+    
+    <!-- Include galeria de imagini -->
+    <%- include('../fragmente/galerie') %>
+    
+    <!-- Galeria Animată - Etapa 5 -->
+    <section class="galerie-animata-container">
+      <h2 style="text-align: center; margin: 40px 0 20px 0; color: #8B4513;">
+        <i class="fas fa-magic" style="margin-right: 10px;"></i>
+        Galeria Animată de Ciuperci
+      </h2>
+      <div id="galerie-animata" class="galerie-loading">
+        <!-- Galeria se va încărca prin JavaScript -->
+      </div>
+    </section>
+    
+    <p>IP-ul tău: <%= ip %></p>
+  </main>
+  <%- include('../fragmente/footer') %>
+  <script src="/resurse/js/animations.js"></script>
+  <script src="/resurse/js/shop.js"></script>
+  <script src="/resurse/js/galerie-animata.js"></script>
+  <script src="/resurse/js/animatie-banner.js"></script>
+  <script>
+    // Inițializează galeria animată când pagina se încarcă
+    document.addEventListener('DOMContentLoaded', function() {
+      const galerieAnimata = new GalerieAnimata('galerie-animata', '/resurse/json/imagini-galerie.json');
+      galerieAnimata.init();
+    });
+    
+    // Funcție de debugging pentru banner
+    function resetAndShowBanner() {
+      console.log('🔧 Resetez cookie-uri și afișez banner...');
+      // Șterge toate cookie-urile
+      document.cookie.split(';').forEach(cookie => {
+        const name = cookie.split('=')[0].trim();
+        if (name) {
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/';
+        }
+      });
+      
+      // Reîncarcă pagina
+      setTimeout(() => {
+        window.location.reload();
+      }, 100);
+    }
+    
+    // Funcție pentru a forța crearea banner-ului
+    function forceShowBanner() {
+      console.log('🔧 Forțez afișarea banner-ului...');
+      if (window.cookieBannerManager) {
+        window.cookieBannerManager.createBanner();
+      } else {
+        console.log('❌ cookieBannerManager nu este disponibil');
+      }
+    }
+    
+    // FUNCȚIE NOUĂ - Banner permanent care nu dispare niciodată
+    function createPermanentBanner() {
+      console.log('🔧 Creez banner permanent...');
+      
+      // Șterge banner-ul existent dacă există
+      const existingBanner = document.getElementById('cookie-banner');
+      if (existingBanner) {
+        existingBanner.remove();
+      }
+      
+      // Creează banner permanent
+      const banner = document.createElement('div');
+      banner.id = 'cookie-banner';
+      banner.style.cssText = `
+        position: fixed !important;
+        bottom: 20px !important;
+        left: 20px !important;
+        width: 300px !important;
+        height: 300px !important;
+        background: linear-gradient(135deg, #556B2F 0%, #6B8E23 100%) !important;
+        border: 3px solid #6B8E23 !important;
+        border-radius: 15px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        text-align: center !important;
+        padding: 15px !important;
+        color: white !important;
+        font-family: Arial, sans-serif !important;
+        font-size: 14px !important;
+        z-index: 99999 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: scale(1) !important;
+      `;
+      
+      banner.innerHTML = `
+        <div style="font-size: 16px; font-weight: bold; margin-bottom: 10px;">Acesta este un proiect școlar!</div>
+        <div style="margin-bottom: 15px;">Acceptați cookie-uri pentru o experiență optimă?</div>
+        <button onclick="alert('Cookie acceptat! Banner rămâne vizibil.')" style="
+          background: rgba(255,255,255,0.9);
+          color: #556B2F;
+          border: none;
+          border-radius: 25px;
+          padding: 8px 20px;
+          font-weight: bold;
+          cursor: pointer;
+        ">OK</button>
+      `;
+      
+      document.body.appendChild(banner);
+      console.log('✅ Banner permanent creat și afișat!');
+    }
+  </script>
+</body>
+</html>

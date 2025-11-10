@@ -1,0 +1,20 @@
+{
+  "name": "magazin-ciuperci",
+  "version": "1.0.0",
+  "description": "Magazin online de ciuperci - proiect școlar",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "start:test": "node test-server.js",
+    "dev": "nodemon index.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "ejs": "^3.1.9"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  }
+}

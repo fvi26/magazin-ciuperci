@@ -1,0 +1,165 @@
+// SASS pentru meniul derulant (variante-meniu)
+$menu-bg: var(--color-primary, #6b8e23);
+$menu-accent: var(--color-secondary, #bada55);
+$menu-gradient: linear-gradient(90deg, #222, #fff, #222);
+$menu-text: #fff;
+$menu-hover: var(--color-accent, #ff6600);
+$submenu-bg: #fff;
+$submenu-hover: #f3f3f3;
+$break-lg: 1100px;
+$break-md: 900px;
+$break-sm: 600px;
+
+@mixin menu-item($i) {
+  padding-left: 1.2em + $i * 0.2em;
+  font-size: 1.1em - $i * 0.05em;
+}
+
+nav.variante-meniu {
+  background: $menu-bg;
+  font-family: inherit;
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    > li {
+      position: relative;
+      @for $i from 1 through 6 {
+        &:nth-child(#{$i}) { @include menu-item($i); }
+      }
+      a {
+        color: $menu-text;
+        text-decoration: none;
+        display: block;
+        padding: 1em 1.5em;
+        position: relative;
+        transition: background 0.3s, color 0.3s;
+        &::before {
+          content: '';
+          position: absolute;
+          left: 0; right: 0; bottom: 0;
+          height: 4px;
+          background: $menu-gradient;
+          opacity: 0;
+          transform: translateY(8px);
+          transition: opacity 0.4s, transform 0.4s;
+        }
+        &:hover, &:focus {
+          background: $menu-hover;
+          color: #fff;
+          &::before {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      }
+      ul {
+        position: absolute;
+        left: 50%;
+        top: 100%;
+        transform: scale(0) translateX(-50%);
+        transform-origin: 50% 0;
+        min-width: 220px;
+        background: $submenu-bg;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+        border-radius: 0 0 12px 12px;
+        padding: 0.5em 0;
+        z-index: 100;
+        transition: transform 0.35s cubic-bezier(.4,1.6,.6,1);
+        li {
+          a {
+            color: #222;
+            background: transparent;
+            padding: 0.8em 1.5em;
+            border-radius: 0;
+            transition: background 0.3s;
+            &::before { display: none; }
+            &:hover, &:focus {
+              background: $submenu-hover;
+              color: $menu-hover;
+            }
+          }
+        }
+      }
+      &:hover > ul, &:focus-within > ul {
+        transform: scale(1) translateX(-50%);
+      }
+    }
+  }
+  // Responsive
+  @media (max-width: $break-md) {
+    ul { font-size: 0.92em; }
+    > ul > li > a.home-link {
+      display: none;
+    }
+    > ul > li > a.home-icon {
+      display: inline-block;
+    }
+  }
+  @media (max-width: $break-sm) {
+    ul {
+      flex-direction: column;
+      display: none;
+      background: $menu-bg;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+      border-radius: 0 0 12px 12px;
+    }
+    &.open ul {
+      display: flex;
+      animation: burgerOpen 0.5s;
+    }
+    .burger {
+      display: block;
+      position: absolute;
+      right: 1.5em;
+      top: 1.1em;
+      width: 36px;
+      height: 36px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      z-index: 200;
+      span {
+        display: block;
+        width: 100%;
+        height: 5px;
+        margin: 6px 0;
+        background: $menu-accent;
+        border-radius: 3px;
+        transition: 0.3s;
+      }
+    }
+    ul ul {
+      position: static;
+      transform: none;
+      min-width: 0;
+      box-shadow: none;
+      border-radius: 0;
+      padding: 0;
+      background: $submenu-bg;
+      clip-path: circle(0% at 0 0);
+      transition: clip-path 0.5s;
+    }
+    li.open > ul {
+      clip-path: circle(150% at 0 0);
+      transition: clip-path 0.5s;
+    }
+    ul li a {
+      font-size: 1.1em;
+      &::before { display: none; }
+      &:hover, &:focus {
+        background: $menu-hover;
+        color: #fff;
+      }
+    }
+  }
+}
+
+@keyframes burgerOpen {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

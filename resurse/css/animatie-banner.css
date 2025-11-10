@@ -1,0 +1,243 @@
+/* Cookie Banner Animation - Etapa 7, Cerința custom 3 */
+/* Banner animat din colțul stânga-jos cu funcționalitate cookie */
+
+/* Stilurile bannerului cookie */
+/* Large screens: animated behavior */
+#cookie-banner {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 25vw; /* pătratic cu latura un sfert din width */
+    height: 25vw;
+    min-width: 200px;
+    min-height: 200px;
+    max-width: 350px;
+    max-height: 350px;
+
+    /* Use solid background-color so we can animate color smoothly from secondary -> primary */
+    background-color: var(--color-secondary, #556B2F);
+    border: 3px solid var(--color-primary, #4CAF50);
+    border-radius: 8px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 1rem;
+    box-sizing: border-box;
+
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: calc(0.6vw + 10px); /* font size depends on width */
+    font-weight: 500;
+    line-height: 1.2;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    z-index: 10000;
+    cursor: default;
+
+    /* final state after animation (will be enforced by animation-fill-mode) */
+    transform: scale(1);
+    opacity: 0.75; /* final opacity per spec */
+    visibility: visible;
+
+    /* animation: scale from 0 -> 1, opacity 0 -> 0.75 and background-color transition */
+    transform-origin: left bottom; /* start animation from bottom-left */
+    animation: banner-appear 3s ease forwards;
+    animation-fill-mode: both;
+    transition: transform 0.2s ease;
+}
+
+/* Oprește animația la hover pentru interacțiune mai bună */
+/* pause animation on hover (desktop) but do not alter final opacity */
+#cookie-banner:hover {
+    animation-play-state: paused;
+    transform: scale(1.02);
+}
+
+/* Keyframes pentru animația de scaling - simplă și clară */
+@keyframes banner-appear {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+        background-color: var(--color-secondary, #556B2F);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0.85;
+        background-color: var(--color-primary, #4CAF50);
+    }
+}
+
+/* Hiding state: transition to zero and then removed by JS */
+#cookie-banner.hiding {
+    transform: scale(0) !important;
+    opacity: 0 !important;
+    transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+/* Stilurile textului din banner */
+#cookie-banner .banner-text {
+    font-size: 1.1em;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+#cookie-banner .cookie-question {
+    font-size: 0.9em;
+    margin-bottom: 15px;
+    color: #f0f0f0;
+    opacity: 0.95;
+}
+
+/* Stilul butonului de acceptare */
+#cookie-banner .accept-btn {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--color-secondary, #556B2F);
+    border: 2px solid transparent;
+    border-radius: 25px;
+    padding: 8px 20px;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    outline: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* OK button hidden initially and fades in when allowed */
+.accept-btn.ok-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(6px);
+}
+.accept-btn.ok-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition: opacity 0.5s ease, transform 0.35s ease;
+}
+
+#cookie-banner .accept-btn:hover {
+    background: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+#cookie-banner .accept-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Clasa pentru ascunderea bannerului */
+#cookie-banner.hidden {
+    display: none !important;
+}
+
+/* Forțează vizibilitatea banner-ului după animație (când nu este .hidden) */
+#cookie-banner:not(.hidden) {
+    opacity: 0.75 !important;
+    visibility: visible !important;
+}
+
+/* Notificarea cu informații utilizator */
+.user-cookie-info {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, var(--color-primary, #6B8E23) 0%, #5a7a20 100%);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1.4;
+    z-index: 9999;
+    max-width: 280px;
+    
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.user-cookie-info.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.user-cookie-info .close-info {
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.user-cookie-info .close-info:hover {
+    opacity: 1;
+}
+
+/* Responsive pentru ecrane medium (768px - 1023px) */
+@media screen and (max-width: 1023px) and (min-width: 768px) {
+    #cookie-banner {
+        /* Comportament static pe ecrane medium */
+        animation: none;
+        opacity: 0.75;
+        transform: scale(1);
+        width: 280px;
+        height: 280px;
+        min-width: 280px;
+        min-height: 280px;
+        font-size: 14px;
+    }
+    
+    .user-cookie-info {
+        font-size: 13px;
+        max-width: 250px;
+    }
+}
+
+/* Responsive pentru ecrane mici (max 767px) */
+@media screen and (max-width: 767px) {
+    #cookie-banner {
+        /* Comportament static pe ecrane mici */
+        animation: none;
+        opacity: 0.75;
+        transform: scale(1);
+        width: 220px;
+        height: 220px;
+        min-width: 220px;
+        min-height: 220px;
+        font-size: 12px;
+        bottom: 15px;
+        left: 15px;
+    }
+    
+    #cookie-banner .accept-btn {
+        padding: 6px 16px;
+        font-size: 12px;
+    }
+    
+    .user-cookie-info {
+        font-size: 12px;
+        max-width: 200px;
+        top: 15px;
+        right: 15px;
+    }
+}

@@ -75,6 +75,10 @@ tmp/
 # Project specific - exclude task files
 *.txt
 
+# Project documentation files (keep only README.md)
+DOCUMENTATIE-*.md
+INSTRUCTIUNI-*.md
+
 # Package manager lock files (optional - comment out if you want to commit them)
 # package-lock.json
 # yarn.lock
